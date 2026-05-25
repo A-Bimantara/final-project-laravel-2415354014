@@ -15,18 +15,18 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('customer_id')
-                ->constrained()
-                ->cascadeOnDelete();
+                ->constrained("customers")
+                ->restrictOnDelete();
 
             $table->foreignId('service_id')
-                ->constrained()
-                ->cascadeOnDelete();
+                ->constrained("services")
+                ->restrictOnDelete();
 
-            $table->date('start_date');
+            $table->date('start_date')->nullable();
 
-            $table->date('end_date');
+            $table->date('end_date')->nullable();
 
-            $table->string('status')->default('active');
+            $table->enum('status', ['active', 'inactive', 'trial', 'isolir', 'dismantle'])->default('active');
             
             $table->timestamps();
         });

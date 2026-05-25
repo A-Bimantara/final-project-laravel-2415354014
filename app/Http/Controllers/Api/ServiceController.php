@@ -120,6 +120,14 @@ class ServiceController extends Controller
             ], 404);
         }
 
+        if ($service->subscriptions()->exists()) {
+            return response()->json([
+                "success" => false,
+                "message" => "Cannot delete service with active subscriptions",
+                "errors" => [],
+            ], 400);
+        }
+
         $service->delete();
 
         return response()->json([
